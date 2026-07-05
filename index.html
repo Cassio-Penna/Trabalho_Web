@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro de Funcionário</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main>
+    <section class="formato-secao">
+      <form id="formFuncionario">
+
+        <div class="form-grid">
+
+          <div class="campo">
+            <label for="nomeFuncionario">Nome do Funcionário</label>
+            <input type="text" id="nomeFuncionario" name="nomeFuncionario" placeholder="Ex: Cassio de Lima Ribeiro Penna" required />
+          </div>
+
+          <div class="campo">
+            <label for="funcao">Qual Função</label>
+            <input type="text" id="funcao" name="funcao" placeholder="Ex: RH" required />
+          </div>
+
+          <div class="campo">
+            <label for="cargaHoraria">Carga Horária Semanal (horas)</label>
+            <input type="number" id="cargaHoraria" name="cargaHoraria" placeholder="Ex: 60" min="8" required />
+          </div>
+
+          <div class="campo">
+            <label for="emailFuncionario">E-mail do Funcionário</label>
+            <input type="email" id="emailFuncionario" name="emailFuncionario" placeholder="Ex: Funcionario@gmail.com" required />
+          </div>
+
+          <div class="campo">
+            <label for="tel">Telefone do Funcionário</label>
+            <input type="tel" id="tel" name="tel" placeholder="EX 21 99463-3273" required />
+          </div>
+
+          <div class="campo">
+            <label for="nascimento">Data de nascimento</label>
+            <input type="date" id="nascimento" name="nascimento" required />
+          </div>
+
+          <div class="campo">
+            <label for="Franquia">Qual Franquia?</label>
+            <select id="Franquia" name="Franquia" required>
+              <option value="" disabled selected>Selecione a Franquia</option>
+              <option value="Coelho">Coelho</option>
+              <option value="Icarai">Icarai</option>
+              <option value="Inoã">Inoã</option>
+              <option value="Itaipu">Itaipu</option>
+              <option value="Jardim Catarina">Jardim Catarina</option>
+              <option value="Maria Paula">Maria Paula</option>
+              <option value="Sapê">Sapê</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="chefe">Funcinario Chefe</label>
+            <input type="text" id="chefe" name="chefe" placeholder="Ex: Guilherme Dantas" required />
+          </div>
+
+        </div>
+
+        <div class="botoes">
+          <button type="button" id="btnSalvar"
+            onmouseover="m_mensagem('Os dados do formulário serão adicionados à tabela!')"
+            onmouseout="limpar_m()">
+            Salvar
+          </button>
+          <button type="button" id="btnLimpar"
+            onmouseover="m_mensagem('Os campos preenchidos serão limpos!')"
+            onmouseout="limpar_m()">
+            Limpar
+          </button>
+        </div>
+
+        <div id="mensagem"></div>
+
+      </form>
+    </section>
+
+    <section class="tabela-section">
+      <h2>Dados cadastrados</h2>
+      <div class="tabela-wrapper">
+        <table id="tabelaDisciplinas">
+          <thead>
+            <tr>
+              <th>Nome do Funcinário</th>
+              <th>Função</th>
+              <th>Carga Horária Semanal</th>
+              <th>E-mail</th>
+              <th>Telefone</th>
+              <th>Data de nascimento</th>
+              <th>Franquia</th>
+              <th>Chefe</th>
+            </tr>
+          </thead>
+          <tbody id="corpoTabela">
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
